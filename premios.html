@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premios | LotoTech - Sistema de Loterías</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🎲</div>
+            <div class="sidebar-brand">
+                <h2>LotoTech</h2>
+                <span>Sistema de Loterías</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">Principal</div>
+            <a href="dashboard.html" class="sidebar-link"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="sorteos.html" class="sidebar-link"><span class="nav-icon">🎯</span> Sorteos <span class="nav-badge">5</span></a>
+            <a href="ventas.html" class="sidebar-link"><span class="nav-icon">💰</span> Ventas</a>
+            <a href="clientes.html" class="sidebar-link"><span class="nav-icon">👥</span> Clientes</a>
+            <a href="premios.html" class="sidebar-link active"><span class="nav-icon">🏆</span> Premios <span class="nav-badge nav-badge--warning">3</span></a>
+            <div class="sidebar-section">Gestión</div>
+            <a href="vendedores.html" class="sidebar-link"><span class="nav-icon">💼</span> Vendedores</a>
+            <a href="reportes.html" class="sidebar-link"><span class="nav-icon">📈</span> Reportes</a>
+            <a href="configuracion.html" class="sidebar-link"><span class="nav-icon">⚙️</span> Configuración</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="login.html" class="sidebar-link"><span class="nav-icon">🚪</span> Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="top-header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <nav class="breadcrumb">
+                    <span>Inicio</span> <span>/</span> <span class="current">Premios</span>
+                </nav>
+            </div>
+            <div class="top-header-right">
+                <div class="header-search">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Buscar premio...">
+                </div>
+                <div class="header-avatar" data-tooltip="Admin Principal">AP</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div class="page-header-row">
+                    <div>
+                        <h1>Control de Premios</h1>
+                        <p>Gestione premios entregados y pendientes de pago</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary btn-sm">📥 Exportar</button>
+                        <button class="btn btn-primary" onclick="openPremioModal()">＋ Registrar premio</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== KPI CARDS DE PREMIOS ========== -->
+            <div class="cards-grid cards-grid--4">
+                <div class="stat-card stat-card--success">
+                    <div class="stat-card-icon stat-card-icon--green">✅</div>
+                    <div class="stat-card-label">Premios entregados</div>
+                    <div class="stat-card-value">127</div>
+                    <div class="stat-card-sub">Total histórico</div>
+                </div>
+                <div class="stat-card stat-card--warning">
+                    <div class="stat-card-icon stat-card-icon--amber">⏳</div>
+                    <div class="stat-card-label">Premios pendientes</div>
+                    <div class="stat-card-value">3</div>
+                    <div class="stat-card-sub">Requieren atención</div>
+                </div>
+                <div class="stat-card stat-card--highlight">
+                    <div class="stat-card-icon stat-card-icon--blue">💵</div>
+                    <div class="stat-card-label">Total entregado</div>
+                    <div class="stat-card-value">C$ 4.2M</div>
+                    <div class="stat-card-sub">Este año</div>
+                </div>
+                <div class="stat-card stat-card--danger">
+                    <div class="stat-card-icon stat-card-icon--red">📋</div>
+                    <div class="stat-card-label">Por entregar</div>
+                    <div class="stat-card-value">C$ 850K</div>
+                    <div class="stat-card-sub">Comprometido</div>
+                </div>
+            </div>
+
+            <!-- ========== PREMIOS PENDIENTES (Destacado) ========== -->
+            <div class="mb-xl">
+                <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                    <span style="color: var(--warning);">⏳</span> Premios pendientes de entrega
+                    <span class="badge badge--warning">3</span>
+                </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;">
+                    <!-- Pendiente 1 -->
+                    <div class="prize-card" style="border-left: 4px solid var(--warning);">
+                        <div class="prize-card-icon prize-card-icon--pending">🏆</div>
+                        <div class="prize-card-info" style="flex: 1;">
+                            <h4>C$ 500,000</h4>
+                            <p><strong>Sorteo Millonario</strong> · Número A-4521</p>
+                            <p style="font-size: 0.75rem; color: var(--gray-400);">Ganador: María López · 04 Jun 2026</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="entregarPremio('A-4521')">Entregar</button>
+                    </div>
+                    <!-- Pendiente 2 -->
+                    <div class="prize-card" style="border-left: 4px solid var(--warning);">
+                        <div class="prize-card-icon prize-card-icon--pending">🎯</div>
+                        <div class="prize-card-info" style="flex: 1;">
+                            <h4>C$ 250,000</h4>
+                            <p><strong>Premio Mayor</strong> · Número C-3390</p>
+                            <p style="font-size: 0.75rem; color: var(--gray-400);">Ganador: Karla Mendoza · 03 Jun 2026</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="entregarPremio('C-3390')">Entregar</button>
+                    </div>
+                    <!-- Pendiente 3 -->
+                    <div class="prize-card" style="border-left: 4px solid var(--warning);">
+                        <div class="prize-card-icon prize-card-icon--pending">🎟️</div>
+                        <div class="prize-card-info" style="flex: 1;">
+                            <h4>C$ 100,000</h4>
+                            <p><strong>Loto Express</strong> · Número B-7812</p>
+                            <p style="font-size: 0.75rem; color: var(--gray-400);">Ganador: Juan Pérez · 04 Jun 2026</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="entregarPremio('B-7812')">Entregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== TABLA DE PREMIOS ENTREGADOS ========== -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>✅ Premios entregados</h3>
+                    <div class="table-actions">
+                        <select style="padding:8px 12px; border:2px solid var(--gray-200); border-radius:8px; background:white; font-size:0.875rem;">
+                            <option>Todos los sorteos</option>
+                            <option>Sorteo Millonario</option>
+                            <option>Loto Express</option>
+                            <option>Premio Mayor</option>
+                            <option>Loto Semanal</option>
+                        </select>
+                        <input type="date" style="padding:8px 12px; border:2px solid var(--gray-200); border-radius:8px; font-size:0.875rem;" value="2026-06-04">
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Ganador</th>
+                                <th>Sorteo</th>
+                                <th>Número</th>
+                                <th>Premio</th>
+                                <th>Fecha entrega</th>
+                                <th>Vendedor</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-mono text-muted">#P-127</td>
+                                <td>
+                                    <strong>Roberto García</strong><br>
+                                    <small class="text-muted">Granada</small>
+                                </td>
+                                <td>Sorteo Millonario</td>
+                                <td class="font-mono font-bold">A-9801</td>
+                                <td class="font-bold text-success">C$ 1,000,000</td>
+                                <td>02 Jun 2026</td>
+                                <td>Pedro Hernández</td>
+                                <td><span class="badge badge--success">✅ Entregado</span></td>
+                                <td><button class="btn btn-ghost btn-sm">👁️</button></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#P-126</td>
+                                <td>
+                                    <strong>Luis Jiménez</strong><br>
+                                    <small class="text-muted">Estelí</small>
+                                </td>
+                                <td>Loto Semanal</td>
+                                <td class="font-mono font-bold">D-5567</td>
+                                <td class="font-bold text-success">C$ 800,000</td>
+                                <td>01 Jun 2026</td>
+                                <td>Ana Martínez</td>
+                                <td><span class="badge badge--success">✅ Entregado</span></td>
+                                <td><button class="btn btn-ghost btn-sm">👁️</button></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#P-125</td>
+                                <td>
+                                    <strong>Ana Ramírez</strong><br>
+                                    <small class="text-muted">San Salvador, SV</small>
+                                </td>
+                                <td>Raspa y Gana</td>
+                                <td class="font-mono font-bold">E-1234</td>
+                                <td class="font-bold text-success">C$ 50,000</td>
+                                <td>31 May 2026</td>
+                                <td>Laura Gutiérrez</td>
+                                <td><span class="badge badge--success">✅ Entregado</span></td>
+                                <td><button class="btn btn-ghost btn-sm">👁️</button></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#P-124</td>
+                                <td>
+                                    <strong>Francisco Martínez</strong><br>
+                                    <small class="text-muted">Managua</small>
+                                </td>
+                                <td>Premio Mayor</td>
+                                <td class="font-mono font-bold">C-2201</td>
+                                <td class="font-bold text-success">C$ 200,000</td>
+                                <td>28 May 2026</td>
+                                <td>Carlos Ruiz</td>
+                                <td><span class="badge badge--success">✅ Entregado</span></td>
+                                <td><button class="btn btn-ghost btn-sm">👁️</button></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#P-123</td>
+                                <td>
+                                    <strong>Elena Vargas</strong><br>
+                                    <small class="text-muted">Masaya</small>
+                                </td>
+                                <td>Sorteo Millonario</td>
+                                <td class="font-mono font-bold">A-3345</td>
+                                <td class="font-bold text-success">C$ 500,000</td>
+                                <td>25 May 2026</td>
+                                <td>Ana Martínez</td>
+                                <td><span class="badge badge--success">✅ Entregado</span></td>
+                                <td><button class="btn btn-ghost btn-sm">👁️</button></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#P-122</td>
+                                <td>
+                                    <strong>Miguel Ángel Cruz</strong><br>
+                                    <small class="text-muted">León</small>
+                                </td>
+                                <td>Loto Express</td>
+                                <td class="font-mono font-bold">B-9900</td>
+                                <td class="font-bold text-success">C$ 150,000</td>
+                                <td>24 May 2026</td>
+                                <td>Pedro Hernández</td>
+                                <td><span class="badge badge--success">✅ Entregado</span></td>
+                                <td><button class="btn btn-ghost btn-sm">👁️</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span>Mostrando 6 de 127 premios entregados</span>
+                    <div style="display: flex; gap: 4px;">
+                        <button class="btn btn-ghost btn-sm" disabled>← Anterior</button>
+                        <button class="btn btn-primary btn-sm">1</button>
+                        <button class="btn btn-ghost btn-sm">2</button>
+                        <button class="btn btn-ghost btn-sm">3</button>
+                        <button class="btn btn-ghost btn-sm">…</button>
+                        <button class="btn btn-ghost btn-sm">22</button>
+                        <button class="btn btn-ghost btn-sm">Siguiente →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== MODAL: REGISTRAR PREMIO ========== -->
+    <div class="modal-overlay" id="premioModal" style="display: none;">
+        <div class="modal" style="max-width: 550px;">
+            <div class="modal-header">
+                <h3>Registrar premio</h3>
+                <button class="modal-close" onclick="closePremioModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row form-row--2">
+                    <div class="form-group">
+                        <label>Ganador *</label>
+                        <select>
+                            <option value="">Seleccione...</option>
+                            <option>María López</option>
+                            <option>Juan Pérez</option>
+                            <option>Karla Mendoza</option>
+                            <option>Roberto García</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sorteo *</label>
+                        <select>
+                            <option value="">Seleccione...</option>
+                            <option>Sorteo Millonario</option>
+                            <option>Loto Express</option>
+                            <option>Premio Mayor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row form-row--3">
+                    <div class="form-group">
+                        <label>Número ganador *</label>
+                        <input type="text" placeholder="Ej: A-4521">
+                    </div>
+                    <div class="form-group">
+                        <label>Monto *</label>
+                        <input type="number" placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha entrega</label>
+                        <input type="date" value="2026-06-04">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Observaciones</label>
+                    <textarea rows="2" style="width:100%; padding:12px; border:2px solid var(--gray-200); border-radius:8px;" placeholder="Notas opcionales..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePremioModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="savePremio()">💾 Guardar premio</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+
+        // Modal premio
+        function openPremioModal() {
+            document.getElementById('premioModal').style.display = 'flex';
+        }
+        function closePremioModal() {
+            document.getElementById('premioModal').style.display = 'none';
+        }
+        function savePremio() {
+            alert('✅ Premio registrado correctamente (demo)');
+            closePremioModal();
+        }
+
+        // Simular entrega de premio pendiente
+        function entregarPremio(numero) {
+            if (confirm('¿Confirma la entrega del premio para el número ' + numero + '?\n\nSe marcará como ENTREGADO.')) {
+                alert('✅ Premio ' + numero + ' entregado exitosamente.\n\n(Simulación - La página se actualizará)');
+                // En un sistema real, aquí se actualizaría el estado
+            }
+        }
+
+        console.log('🏆 Módulo de Premios LotoTech cargado');
+    </script>
+</body>
+</html>

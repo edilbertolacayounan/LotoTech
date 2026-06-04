@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas | LotoTech - Sistema de Loterías</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🎲</div>
+            <div class="sidebar-brand">
+                <h2>LotoNica</h2>
+                <span>Sistema de Loterías</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">Principal</div>
+            <a href="dashboard.html" class="sidebar-link"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="sorteos.html" class="sidebar-link"><span class="nav-icon">🎯</span> Sorteos <span class="nav-badge">5</span></a>
+            <a href="ventas.html" class="sidebar-link active"><span class="nav-icon">💰</span> Ventas</a>
+            <a href="clientes.html" class="sidebar-link"><span class="nav-icon">👥</span> Clientes</a>
+            <a href="premios.html" class="sidebar-link"><span class="nav-icon">🏆</span> Premios <span class="nav-badge nav-badge--warning">3</span></a>
+            <div class="sidebar-section">Gestión</div>
+            <a href="vendedores.html" class="sidebar-link"><span class="nav-icon">💼</span> Vendedores</a>
+            <a href="reportes.html" class="sidebar-link"><span class="nav-icon">📈</span> Reportes</a>
+            <a href="configuracion.html" class="sidebar-link"><span class="nav-icon">⚙️</span> Configuración</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="login.html" class="sidebar-link"><span class="nav-icon">🚪</span> Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="top-header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <nav class="breadcrumb">
+                    <span>Inicio</span> <span>/</span> <span class="current">Ventas</span>
+                </nav>
+            </div>
+            <div class="top-header-right">
+                <div class="header-search">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Buscar venta...">
+                </div>
+                <div class="header-avatar" data-tooltip="Admin Principal">AP</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div class="page-header-row">
+                    <div>
+                        <h1>Registro de Ventas</h1>
+                        <p>Registre nuevas ventas y consulte el historial</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary btn-sm">📥 Exportar</button>
+                        <button class="btn btn-primary" onclick="scrollToForm()">＋ Nueva venta</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== FORMULARIO DE VENTA ========== -->
+            <div class="form-card mb-xl" id="ventaForm">
+                <div class="form-card-title">🛒 Registrar nueva venta</div>
+                <div class="form-row form-row--2">
+                    <div class="form-group">
+                        <label>Cliente *</label>
+                        <select id="clienteVenta">
+                            <option value="">Seleccione un cliente...</option>
+                            <option value="1">María López - Managua</option>
+                            <option value="2">Juan Pérez - León</option>
+                            <option value="3">Karla Mendoza - Masaya</option>
+                            <option value="4">Roberto García - Granada</option>
+                            <option value="5">Sofía Castillo - Chinandega</option>
+                            <option value="6">Nuevo cliente...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sorteo *</label>
+                        <select id="sorteoVenta">
+                            <option value="">Seleccione un sorteo...</option>
+                            <option value="S-001">Sorteo Millonario - C$ 2,000,000</option>
+                            <option value="S-002">Loto Express - C$ 500,000</option>
+                            <option value="S-003">Premio Mayor - C$ 1,000,000</option>
+                            <option value="S-004">Loto Semanal - C$ 800,000</option>
+                            <option value="S-005">Raspa y Gana - C$ 300,000</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row form-row--3">
+                    <div class="form-group">
+                        <label>Número *</label>
+                        <input type="text" id="numeroVenta" placeholder="Ej: A-4521">
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad *</label>
+                        <input type="number" id="cantidadVenta" placeholder="1" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio unitario (C$)</label>
+                        <input type="number" id="precioVenta" placeholder="500" step="0.01" value="500">
+                    </div>
+                </div>
+                <div class="form-row form-row--2">
+                    <div class="form-group">
+                        <label>Vendedor</label>
+                        <select id="vendedorVenta">
+                            <option value="1">Carlos Ruiz</option>
+                            <option value="2">Ana Martínez</option>
+                            <option value="3">Pedro Hernández</option>
+                            <option value="4">Laura Gutiérrez</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Método de pago</label>
+                        <select id="pagoVenta">
+                            <option value="efectivo">Efectivo</option>
+                            <option value="transferencia">Transferencia</option>
+                            <option value="credito">Crédito</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px;">
+                    <button class="btn btn-secondary" onclick="resetForm()">🔄 Limpiar</button>
+                    <button class="btn btn-primary btn-lg" onclick="registrarVenta()">
+                        <span class="btn-icon">💾</span> Registrar venta
+                    </button>
+                </div>
+                <!-- Total simulado -->
+                <div style="text-align: right; margin-top: 16px; font-size: 1.2rem; color: var(--gray-500);">
+                    Total: <strong id="totalVenta" style="color: var(--blue-primary); font-size: 1.5rem;">C$ 500</strong>
+                </div>
+            </div>
+
+            <!-- ========== ÚLTIMAS VENTAS ========== -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>🕐 Últimas ventas registradas</h3>
+                    <div class="table-actions">
+                        <select style="padding:8px 12px; border:2px solid var(--gray-200); border-radius:8px; background:white; font-size:0.875rem;">
+                            <option>Todos los sorteos</option>
+                            <option>Sorteo Millonario</option>
+                            <option>Loto Express</option>
+                            <option>Premio Mayor</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th># Venta</th>
+                                <th>Fecha</th>
+                                <th>Cliente</th>
+                                <th>Sorteo</th>
+                                <th>Número</th>
+                                <th>Cant.</th>
+                                <th>Total</th>
+                                <th>Vendedor</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-mono font-bold">#10234</td>
+                                <td>04 Jun 2026<br><small class="text-muted">10:45 AM</small></td>
+                                <td><strong>María López</strong><br><small class="text-muted">Managua</small></td>
+                                <td>Sorteo Millonario</td>
+                                <td class="font-mono font-bold">A-4521</td>
+                                <td>3</td>
+                                <td class="font-bold text-primary">C$ 1,500</td>
+                                <td>Carlos Ruiz</td>
+                                <td><span class="badge badge--success">✅ Pagado</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm">🧾</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">#10233</td>
+                                <td>04 Jun 2026<br><small class="text-muted">09:30 AM</small></td>
+                                <td><strong>Juan Pérez</strong><br><small class="text-muted">León</small></td>
+                                <td>Loto Express</td>
+                                <td class="font-mono font-bold">B-7812</td>
+                                <td>5</td>
+                                <td class="font-bold text-primary">C$ 2,500</td>
+                                <td>Ana Martínez</td>
+                                <td><span class="badge badge--success">✅ Pagado</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm">🧾</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">#10232</td>
+                                <td>03 Jun 2026<br><small class="text-muted">16:20 PM</small></td>
+                                <td><strong>Karla Mendoza</strong><br><small class="text-muted">Masaya</small></td>
+                                <td>Premio Mayor</td>
+                                <td class="font-mono font-bold">C-3390</td>
+                                <td>2</td>
+                                <td class="font-bold text-warning">C$ 2,000</td>
+                                <td>Carlos Ruiz</td>
+                                <td><span class="badge badge--warning">⏳ Pendiente</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm">🧾</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">#10231</td>
+                                <td>03 Jun 2026<br><small class="text-muted">14:00 PM</small></td>
+                                <td><strong>Roberto García</strong><br><small class="text-muted">Granada</small></td>
+                                <td>Sorteo Millonario</td>
+                                <td class="font-mono font-bold">A-9801</td>
+                                <td>1</td>
+                                <td class="font-bold text-primary">C$ 500</td>
+                                <td>Pedro Hernández</td>
+                                <td><span class="badge badge--success">✅ Pagado</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm">🧾</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">#10230</td>
+                                <td>02 Jun 2026<br><small class="text-muted">11:15 AM</small></td>
+                                <td><strong>Sofía Castillo</strong><br><small class="text-muted">Chinandega</small></td>
+                                <td>Loto Semanal</td>
+                                <td class="font-mono font-bold">D-5567</td>
+                                <td>4</td>
+                                <td class="font-bold text-danger">C$ 800</td>
+                                <td>Ana Martínez</td>
+                                <td><span class="badge badge--danger">❌ Anulado</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm">🧾</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">#10229</td>
+                                <td>02 Jun 2026<br><small class="text-muted">08:30 AM</small></td>
+                                <td><strong>Luis Jiménez</strong><br><small class="text-muted">Estelí</small></td>
+                                <td>Raspa y Gana</td>
+                                <td class="font-mono font-bold">E-1234</td>
+                                <td>10</td>
+                                <td class="font-bold text-primary">C$ 1,000</td>
+                                <td>Laura Gutiérrez</td>
+                                <td><span class="badge badge--success">✅ Pagado</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm">🧾</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span>Mostrando 6 de 238 ventas</span>
+                    <div style="display: flex; gap: 4px;">
+                        <button class="btn btn-ghost btn-sm" disabled>← Anterior</button>
+                        <button class="btn btn-primary btn-sm">1</button>
+                        <button class="btn btn-ghost btn-sm">2</button>
+                        <button class="btn btn-ghost btn-sm">3</button>
+                        <button class="btn btn-ghost btn-sm">…</button>
+                        <button class="btn btn-ghost btn-sm">40</button>
+                        <button class="btn btn-ghost btn-sm">Siguiente →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Sidebar toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+
+        // Scroll al formulario
+        function scrollToForm() {
+            document.getElementById('ventaForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Calcular total en tiempo real
+        const cantidadInput = document.getElementById('cantidadVenta');
+        const precioInput = document.getElementById('precioVenta');
+        const totalDisplay = document.getElementById('totalVenta');
+
+        function actualizarTotal() {
+            const cantidad = parseInt(cantidadInput.value) || 0;
+            const precio = parseFloat(precioInput.value) || 0;
+            const total = cantidad * precio;
+            totalDisplay.textContent = 'C$ ' + total.toLocaleString('es-NI', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        cantidadInput.addEventListener('input', actualizarTotal);
+        precioInput.addEventListener('input', actualizarTotal);
+
+        // Registrar venta
+        function registrarVenta() {
+            const cliente = document.getElementById('clienteVenta').value;
+            const sorteo = document.getElementById('sorteoVenta').value;
+            const numero = document.getElementById('numeroVenta').value;
+            const cantidad = document.getElementById('cantidadVenta').value;
+            const vendedor = document.getElementById('vendedorVenta').value;
+
+            if (!cliente || !sorteo || !numero || !cantidad) {
+                alert('⚠️ Complete los campos obligatorios (Cliente, Sorteo, Número, Cantidad)');
+                return;
+            }
+
+            alert('✅ Venta registrada exitosamente\n\n' +
+                  'Cliente: ' + document.getElementById('clienteVenta').options[document.getElementById('clienteVenta').selectedIndex].text + '\n' +
+                  'Sorteo: ' + document.getElementById('sorteoVenta').options[document.getElementById('sorteoVenta').selectedIndex].text + '\n' +
+                  'Número: ' + numero + '\n' +
+                  'Total: ' + totalDisplay.textContent + '\n\n' +
+                  '(Simulación - Datos no guardados)');
+            resetForm();
+        }
+
+        function resetForm() {
+            document.getElementById('clienteVenta').value = '';
+            document.getElementById('sorteoVenta').value = '';
+            document.getElementById('numeroVenta').value = '';
+            document.getElementById('cantidadVenta').value = '1';
+            document.getElementById('precioVenta').value = '500';
+            document.getElementById('vendedorVenta').value = '1';
+            document.getElementById('pagoVenta').value = 'efectivo';
+            actualizarTotal();
+        }
+
+        console.log('💰 Módulo de Ventas LotoTech cargado');
+    </script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LotoTech - Sistema de Loterías</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Overlay para sidebar móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Header -->
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🎲</div>
+            <div class="sidebar-brand">
+                <h2>LotoTech</h2>
+                <span>Sistema de Loterías</span>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">Principal</div>
+
+            <a href="dashboard.html" class="sidebar-link active">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+
+            <a href="sorteos.html" class="sidebar-link">
+                <span class="nav-icon">🎯</span>
+                Sorteos
+                <span class="nav-badge">5</span>
+            </a>
+
+            <a href="ventas.html" class="sidebar-link">
+                <span class="nav-icon">💰</span>
+                Ventas
+            </a>
+
+            <a href="clientes.html" class="sidebar-link">
+                <span class="nav-icon">👥</span>
+                Clientes
+            </a>
+
+            <a href="premios.html" class="sidebar-link">
+                <span class="nav-icon">🏆</span>
+                Premios
+                <span class="nav-badge nav-badge--warning">3</span>
+            </a>
+
+            <div class="sidebar-section">Gestión</div>
+
+            <a href="vendedores.html" class="sidebar-link">
+                <span class="nav-icon">💼</span>
+                Vendedores
+            </a>
+
+            <a href="reportes.html" class="sidebar-link">
+                <span class="nav-icon">📈</span>
+                Reportes
+            </a>
+
+            <a href="configuracion.html" class="sidebar-link">
+                <span class="nav-icon">⚙️</span>
+                Configuración
+            </a>
+        </nav>
+
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <a href="login.html" class="sidebar-link">
+                <span class="nav-icon">🚪</span>
+                Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="top-header-left">
+                <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()" aria-label="Menú">
+                    ☰
+                </button>
+                <nav class="breadcrumb">
+                    <span>Inicio</span>
+                    <span>/</span>
+                    <span class="current">Dashboard</span>
+                </nav>
+            </div>
+
+            <div class="top-header-right">
+                <div class="header-search">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+                <div class="header-avatar" data-tooltip="Admin Principal">
+                    AP
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Header -->
+            <div class="page-header">
+                <div class="page-header-row">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Resumen general del sistema · Viernes, 4 de Junio 2026</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary btn-sm">📅 Hoy</button>
+                        <button class="btn btn-secondary btn-sm">📊 Semana</button>
+                        <button class="btn btn-primary btn-sm">📥 Exportar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== KPI CARDS ========== -->
+            <div class="cards-grid cards-grid--5">
+                <!-- Ventas del día -->
+                <div class="stat-card stat-card--highlight">
+                    <div class="stat-card-icon stat-card-icon--blue">
+                        💵
+                    </div>
+                    <div class="stat-card-label">Ventas del día</div>
+                    <div class="stat-card-value">C$ 48,250</div>
+                    <div class="stat-card-sub stat-card-sub--up">
+                        ▲ 12.5% vs ayer
+                    </div>
+                </div>
+
+                <!-- Ventas del mes -->
+                <div class="stat-card stat-card--highlight">
+                    <div class="stat-card-icon stat-card-icon--blue">
+                        📦
+                    </div>
+                    <div class="stat-card-label">Ventas del mes</div>
+                    <div class="stat-card-value">C$ 842,100</div>
+                    <div class="stat-card-sub stat-card-sub--up">
+                        ▲ 8.3% vs mes anterior
+                    </div>
+                </div>
+
+                <!-- Sorteos activos -->
+                <div class="stat-card stat-card--success">
+                    <div class="stat-card-icon stat-card-icon--green">
+                        🎯
+                    </div>
+                    <div class="stat-card-label">Sorteos activos</div>
+                    <div class="stat-card-value">5</div>
+                    <div class="stat-card-sub">
+                        Próximo: Loto Express
+                    </div>
+                </div>
+
+                <!-- Premios entregados -->
+                <div class="stat-card stat-card--success">
+                    <div class="stat-card-icon stat-card-icon--green">
+                        ✅
+                    </div>
+                    <div class="stat-card-label">Premios entregados</div>
+                    <div class="stat-card-value">127</div>
+                    <div class="stat-card-sub">
+                        Este mes
+                    </div>
+                </div>
+
+                <!-- Premios pendientes -->
+                <div class="stat-card stat-card--warning">
+                    <div class="stat-card-icon stat-card-icon--amber">
+                        ⏳
+                    </div>
+                    <div class="stat-card-label">Premios pendientes</div>
+                    <div class="stat-card-value">3</div>
+                    <div class="stat-card-sub">
+                        Requieren atención
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== CHARTS GRID ========== -->
+            <div class="charts-grid">
+                <!-- Gráfico de barras: Ventas por día -->
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3>📊 Ventas por día (Última semana)</h3>
+                        <span class="badge badge--info">Córdobas</span>
+                    </div>
+                    <div class="bar-chart">
+                        <div class="bar-chart-item">
+                            <div class="bar-chart-value">38K</div>
+                            <div class="bar-chart-bar" style="height: 60%;" data-tooltip="C$ 38,000"></div>
+                            <div class="bar-chart-label">Lun</div>
+                        </div>
+                        <div class="bar-chart-item">
+                            <div class="bar-chart-value">52K</div>
+                            <div class="bar-chart-bar" style="height: 82%;" data-tooltip="C$ 52,500"></div>
+                            <div class="bar-chart-label">Mar</div>
+                        </div>
+                        <div class="bar-chart-item">
+                            <div class="bar-chart-value">45K</div>
+                            <div class="bar-chart-bar" style="height: 71%;" data-tooltip="C$ 45,200"></div>
+                            <div class="bar-chart-label">Mié</div>
+                        </div>
+                        <div class="bar-chart-item">
+                            <div class="bar-chart-value">61K</div>
+                            <div class="bar-chart-bar" style="height: 96%;" data-tooltip="C$ 61,800"></div>
+                            <div class="bar-chart-label">Jue</div>
+                        </div>
+                        <div class="bar-chart-item">
+                            <div class="bar-chart-value">48K</div>
+                            <div class="bar-chart-bar" style="height: 76%;" data-tooltip="C$ 48,250"></div>
+                            <div class="bar-chart-label">Vie</div>
+                        </div>
+                        <div class="bar-chart-item">
+                            <div class="bar-chart-value">42K</div>
+                            <div class="bar-chart-bar bar-chart-bar--alt" style="height: 66%;" data-tooltip="C$ 42,000 (proy.)"></div>
+                            <div class="bar-chart-label">Sáb*</div>
+                        </div>
+                        <div class="bar-chart-item">
+                            <div class="bar-chart-value">28K</div>
+                            <div class="bar-chart-bar bar-chart-bar--alt" style="height: 44%;" data-tooltip="C$ 28,000 (proy.)"></div>
+                            <div class="bar-chart-label">Dom*</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.6875rem; color: var(--gray-400); margin-top: 8px;">* Proyección</p>
+                </div>
+
+                <!-- Sorteos más vendidos -->
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3>🎯 Sorteos más vendidos</h3>
+                        <span class="badge badge--neutral">Junio 2026</span>
+                    </div>
+                    <div class="mini-bars" style="margin-top: 8px;">
+                        <div class="mini-bar-row">
+                            <span class="mini-bar-label">Sorteo Millonario</span>
+                            <div class="mini-bar-track">
+                                <div class="mini-bar-fill mini-bar-fill--blue" style="width: 92%;"></div>
+                            </div>
+                            <span class="mini-bar-value">368K</span>
+                        </div>
+                        <div class="mini-bar-row">
+                            <span class="mini-bar-label">Loto Express</span>
+                            <div class="mini-bar-track">
+                                <div class="mini-bar-fill mini-bar-fill--blue" style="width: 78%;"></div>
+                            </div>
+                            <span class="mini-bar-value">312K</span>
+                        </div>
+                        <div class="mini-bar-row">
+                            <span class="mini-bar-label">Premio Mayor</span>
+                            <div class="mini-bar-track">
+                                <div class="mini-bar-fill mini-bar-fill--green" style="width: 65%;"></div>
+                            </div>
+                            <span class="mini-bar-value">260K</span>
+                        </div>
+                        <div class="mini-bar-row">
+                            <span class="mini-bar-label">Loto Semanal</span>
+                            <div class="mini-bar-track">
+                                <div class="mini-bar-fill mini-bar-fill--green" style="width: 48%;"></div>
+                            </div>
+                            <span class="mini-bar-value">192K</span>
+                        </div>
+                        <div class="mini-bar-row">
+                            <span class="mini-bar-label">Raspa y Gana</span>
+                            <div class="mini-bar-track">
+                                <div class="mini-bar-fill mini-bar-fill--amber" style="width: 35%;"></div>
+                            </div>
+                            <span class="mini-bar-value">140K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== ÚLTIMAS VENTAS ========== -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>🕐 Últimas ventas registradas</h3>
+                    <div class="table-actions">
+                        <button class="btn btn-secondary btn-sm">Ver todas</button>
+                        <button class="btn btn-primary btn-sm" onclick="window.location.href='ventas.html'">+ Nueva venta</button>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Cliente</th>
+                                <th>Sorteo</th>
+                                <th>Número</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th>Vendedor</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-mono text-muted">#10234</td>
+                                <td>
+                                    <strong>María López</strong>
+                                    <br><small class="text-muted">Managua</small>
+                                </td>
+                                <td>Sorteo Millonario</td>
+                                <td class="font-mono font-bold">A-4521</td>
+                                <td>3</td>
+                                <td class="font-bold">C$ 1,500</td>
+                                <td>Carlos Ruiz</td>
+                                <td><span class="badge badge--success">✅ Pagado</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#10233</td>
+                                <td>
+                                    <strong>Juan Pérez</strong>
+                                    <br><small class="text-muted">León</small>
+                                </td>
+                                <td>Loto Express</td>
+                                <td class="font-mono font-bold">B-7812</td>
+                                <td>5</td>
+                                <td class="font-bold">C$ 2,500</td>
+                                <td>Ana Martínez</td>
+                                <td><span class="badge badge--success">✅ Pagado</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#10232</td>
+                                <td>
+                                    <strong>Karla Mendoza</strong>
+                                    <br><small class="text-muted">Masaya</small>
+                                </td>
+                                <td>Premio Mayor</td>
+                                <td class="font-mono font-bold">C-3390</td>
+                                <td>2</td>
+                                <td class="font-bold">C$ 2,000</td>
+                                <td>Carlos Ruiz</td>
+                                <td><span class="badge badge--warning">⏳ Pendiente</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#10231</td>
+                                <td>
+                                    <strong>Roberto García</strong>
+                                    <br><small class="text-muted">Granada</small>
+                                </td>
+                                <td>Sorteo Millonario</td>
+                                <td class="font-mono font-bold">A-9801</td>
+                                <td>1</td>
+                                <td class="font-bold">C$ 500</td>
+                                <td>Pedro Hernández</td>
+                                <td><span class="badge badge--success">✅ Pagado</span></td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#10230</td>
+                                <td>
+                                    <strong>Sofía Castillo</strong>
+                                    <br><small class="text-muted">Chinandega</small>
+                                </td>
+                                <td>Loto Semanal</td>
+                                <td class="font-mono font-bold">D-5567</td>
+                                <td>4</td>
+                                <td class="font-bold">C$ 800</td>
+                                <td>Ana Martínez</td>
+                                <td><span class="badge badge--danger">❌ Anulado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span>Mostrando 5 de 238 ventas</span>
+                    <div style="display: flex; gap: 4px;">
+                        <button class="btn btn-ghost btn-sm" disabled>← Anterior</button>
+                        <button class="btn btn-primary btn-sm">1</button>
+                        <button class="btn btn-ghost btn-sm">2</button>
+                        <button class="btn btn-ghost btn-sm">3</button>
+                        <button class="btn btn-ghost btn-sm">…</button>
+                        <button class="btn btn-ghost btn-sm">48</button>
+                        <button class="btn btn-ghost btn-sm">Siguiente →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="js/app.js"></script>
+    <script>
+        // Sidebar toggle para móviles
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+
+        // Cerrar sidebar con tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSidebar();
+            }
+        });
+
+        // Animación de barras al hacer scroll (efecto sutil)
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Dashboard LotoTech cargado correctamente');
+            console.log('📊 Datos simulados activos');
+            console.log('👤 Usuario: Admin Principal');
+        });
+    </script>
+</body>
+</html>

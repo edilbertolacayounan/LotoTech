@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteos | LotoNica - Sistema de Loterías</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Overlay para sidebar móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🎲</div>
+            <div class="sidebar-brand">
+                <h2>LotoTech</h2>
+                <span>Sistema de Loterías</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">Principal</div>
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a href="sorteos.html" class="sidebar-link active">
+                <span class="nav-icon">🎯</span> Sorteos
+                <span class="nav-badge">5</span>
+            </a>
+            <a href="ventas.html" class="sidebar-link">
+                <span class="nav-icon">💰</span> Ventas
+            </a>
+            <a href="clientes.html" class="sidebar-link">
+                <span class="nav-icon">👥</span> Clientes
+            </a>
+            <a href="premios.html" class="sidebar-link">
+                <span class="nav-icon">🏆</span> Premios
+                <span class="nav-badge nav-badge--warning">3</span>
+            </a>
+            <div class="sidebar-section">Gestión</div>
+            <a href="vendedores.html" class="sidebar-link">
+                <span class="nav-icon">💼</span> Vendedores
+            </a>
+            <a href="reportes.html" class="sidebar-link">
+                <span class="nav-icon">📈</span> Reportes
+            </a>
+            <a href="configuracion.html" class="sidebar-link">
+                <span class="nav-icon">⚙️</span> Configuración
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="login.html" class="sidebar-link">
+                <span class="nav-icon">🚪</span> Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="top-header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <nav class="breadcrumb">
+                    <span>Inicio</span> <span>/</span> <span class="current">Sorteos</span>
+                </nav>
+            </div>
+            <div class="top-header-right">
+                <div class="header-search">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Buscar sorteo...">
+                </div>
+                <div class="header-avatar" data-tooltip="Admin Principal">AP</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div class="page-header-row">
+                    <div>
+                        <h1>Gestión de Sorteos</h1>
+                        <p>Administre los sorteos activos, próximos y finalizados</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openSorteoModal()">
+                        <span class="btn-icon">＋</span> Nuevo sorteo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabla de sorteos -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Todos los sorteos</h3>
+                    <div class="table-actions">
+                        <select style="padding:8px 12px; border:2px solid var(--gray-200); border-radius:8px; background:white; font-size:0.875rem;">
+                            <option>Todos los estados</option>
+                            <option>Activo</option>
+                            <option>Próximo</option>
+                            <option>Finalizado</option>
+                        </select>
+                        <button class="btn btn-ghost btn-sm">📥 Exportar</button>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nombre</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Premio principal</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-mono font-bold">S-001</td>
+                                <td><strong>Sorteo Millonario</strong><br><small class="text-muted">Sorteo especial de verano</small></td>
+                                <td>10 Jun 2026</td>
+                                <td>20:00</td>
+                                <td class="font-bold">C$ 2,000,000</td>
+                                <td><span class="badge badge--success">✅ Activo</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editSorteo('S-001')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm" onclick="viewSorteo('S-001')">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">S-002</td>
+                                <td><strong>Loto Express</strong><br><small class="text-muted">Sorteo diario</small></td>
+                                <td>05 Jun 2026</td>
+                                <td>18:00</td>
+                                <td class="font-bold">C$ 500,000</td>
+                                <td><span class="badge badge--warning">⏳ Próximo</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editSorteo('S-002')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm" onclick="viewSorteo('S-002')">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">S-003</td>
+                                <td><strong>Premio Mayor</strong><br><small class="text-muted">Sorteo semanal</small></td>
+                                <td>07 Jun 2026</td>
+                                <td>21:00</td>
+                                <td class="font-bold">C$ 1,000,000</td>
+                                <td><span class="badge badge--success">✅ Activo</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editSorteo('S-003')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm" onclick="viewSorteo('S-003')">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">S-004</td>
+                                <td><strong>Loto Semanal</strong><br><small class="text-muted">Todos los domingos</small></td>
+                                <td>14 Jun 2026</td>
+                                <td>19:00</td>
+                                <td class="font-bold">C$ 800,000</td>
+                                <td><span class="badge badge--info">📅 Programado</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editSorteo('S-004')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm" onclick="viewSorteo('S-004')">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono font-bold">S-005</td>
+                                <td><strong>Raspa y Gana</strong><br><small class="text-muted">Sorteo instantáneo</small></td>
+                                <td>15 Jun 2026</td>
+                                <td>10:00</td>
+                                <td class="font-bold">C$ 300,000</td>
+                                <td><span class="badge badge--neutral">⏸️ Pausado</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editSorteo('S-005')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm" onclick="viewSorteo('S-005')">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span>Mostrando 5 sorteos</span>
+                    <span style="color: var(--gray-400);">Página 1 de 1</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== MODAL: NUEVO / EDITAR SORTEO ========== -->
+    <div class="modal-overlay" id="sorteoModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Nuevo Sorteo</h3>
+                <button class="modal-close" onclick="closeSorteoModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="sorteoId">
+                <div class="form-row form-row--2">
+                    <div class="form-group">
+                        <label>Nombre del sorteo *</label>
+                        <input type="text" id="nombreSorteo" placeholder="Ej: Sorteo Millonario">
+                    </div>
+                    <div class="form-group">
+                        <label>Código *</label>
+                        <input type="text" id="codigoSorteo" placeholder="Ej: S-006">
+                    </div>
+                </div>
+                <div class="form-row form-row--3">
+                    <div class="form-group">
+                        <label>Fecha *</label>
+                        <input type="date" id="fechaSorteo">
+                    </div>
+                    <div class="form-group">
+                        <label>Hora *</label>
+                        <input type="time" id="horaSorteo" value="20:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Premio principal *</label>
+                        <input type="number" id="premioSorteo" placeholder="0.00" step="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="estadoSorteo">
+                        <option value="activo">Activo</option>
+                        <option value="proximo">Próximo</option>
+                        <option value="finalizado">Finalizado</option>
+                        <option value="programado">Programado</option>
+                        <option value="pausado">Pausado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="descripcionSorteo" rows="3" style="width:100%; padding:12px; border:2px solid var(--gray-200); border-radius:8px;" placeholder="Descripción opcional..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeSorteoModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveSorteo()">💾 Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Funciones para sidebar (mismas que en dashboard)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+
+        // Modal sorteo
+        function openSorteoModal() {
+            document.getElementById('modalTitle').textContent = 'Nuevo Sorteo';
+            document.getElementById('sorteoId').value = '';
+            document.getElementById('nombreSorteo').value = '';
+            document.getElementById('codigoSorteo').value = '';
+            document.getElementById('fechaSorteo').value = '';
+            document.getElementById('horaSorteo').value = '20:00';
+            document.getElementById('premioSorteo').value = '';
+            document.getElementById('estadoSorteo').value = 'activo';
+            document.getElementById('descripcionSorteo').value = '';
+            document.getElementById('sorteoModal').style.display = 'flex';
+        }
+
+        function editSorteo(codigo) {
+            document.getElementById('modalTitle').textContent = 'Editar Sorteo ' + codigo;
+            document.getElementById('sorteoId').value = codigo;
+            // Simular carga de datos (ficticios)
+            const datos = {
+                'S-001': { nombre: 'Sorteo Millonario', fecha: '2026-06-10', hora: '20:00', premio: 2000000, estado: 'activo', desc: 'Sorteo especial de verano' },
+                'S-002': { nombre: 'Loto Express', fecha: '2026-06-05', hora: '18:00', premio: 500000, estado: 'proximo', desc: 'Sorteo diario' },
+                'S-003': { nombre: 'Premio Mayor', fecha: '2026-06-07', hora: '21:00', premio: 1000000, estado: 'activo', desc: 'Sorteo semanal' },
+                'S-004': { nombre: 'Loto Semanal', fecha: '2026-06-14', hora: '19:00', premio: 800000, estado: 'programado', desc: 'Todos los domingos' },
+                'S-005': { nombre: 'Raspa y Gana', fecha: '2026-06-15', hora: '10:00', premio: 300000, estado: 'pausado', desc: 'Sorteo instantáneo' }
+            };
+            const d = datos[codigo];
+            if (d) {
+                document.getElementById('nombreSorteo').value = d.nombre;
+                document.getElementById('codigoSorteo').value = codigo;
+                document.getElementById('fechaSorteo').value = d.fecha;
+                document.getElementById('horaSorteo').value = d.hora;
+                document.getElementById('premioSorteo').value = d.premio;
+                document.getElementById('estadoSorteo').value = d.estado;
+                document.getElementById('descripcionSorteo').value = d.desc;
+            }
+            document.getElementById('sorteoModal').style.display = 'flex';
+        }
+
+        function viewSorteo(codigo) {
+            alert('Vista previa del sorteo ' + codigo + ' (simulación)');
+        }
+
+        function closeSorteoModal() {
+            document.getElementById('sorteoModal').style.display = 'none';
+        }
+
+        function saveSorteo() {
+            // Simular guardado
+            alert('✅ Sorteo guardado correctamente (demo)');
+            closeSorteoModal();
+        }
+    </script>
+</body>
+</html>

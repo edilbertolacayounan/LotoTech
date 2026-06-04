@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes | LotoTech - Sistema de Loterías</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🎲</div>
+            <div class="sidebar-brand">
+                <h2>LotoTech</h2>
+                <span>Sistema de Loterías</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">Principal</div>
+            <a href="dashboard.html" class="sidebar-link"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="sorteos.html" class="sidebar-link"><span class="nav-icon">🎯</span> Sorteos <span class="nav-badge">5</span></a>
+            <a href="ventas.html" class="sidebar-link"><span class="nav-icon">💰</span> Ventas</a>
+            <a href="clientes.html" class="sidebar-link active"><span class="nav-icon">👥</span> Clientes</a>
+            <a href="premios.html" class="sidebar-link"><span class="nav-icon">🏆</span> Premios <span class="nav-badge nav-badge--warning">3</span></a>
+            <div class="sidebar-section">Gestión</div>
+            <a href="vendedores.html" class="sidebar-link"><span class="nav-icon">💼</span> Vendedores</a>
+            <a href="reportes.html" class="sidebar-link"><span class="nav-icon">📈</span> Reportes</a>
+            <a href="configuracion.html" class="sidebar-link"><span class="nav-icon">⚙️</span> Configuración</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="login.html" class="sidebar-link"><span class="nav-icon">🚪</span> Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="top-header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <nav class="breadcrumb">
+                    <span>Inicio</span> <span>/</span> <span class="current">Clientes</span>
+                </nav>
+            </div>
+            <div class="top-header-right">
+                <div class="header-search">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Buscar cliente...">
+                </div>
+                <div class="header-avatar" data-tooltip="Admin Principal">AP</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <div class="page-header-row">
+                    <div>
+                        <h1>Gestión de Clientes</h1>
+                        <p>Administre la base de datos de clientes registrados</p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary btn-sm">📥 Exportar</button>
+                        <button class="btn btn-primary" onclick="openClienteModal()">＋ Nuevo cliente</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== TABLA DE CLIENTES ========== -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Todos los clientes</h3>
+                    <div class="table-actions">
+                        <select style="padding:8px 12px; border:2px solid var(--gray-200); border-radius:8px; background:white; font-size:0.875rem;">
+                            <option>Todas las ciudades</option>
+                            <option>Managua</option>
+                            <option>León</option>
+                            <option>Masaya</option>
+                            <option>Granada</option>
+                            <option>Chinandega</option>
+                            <option>Estelí</option>
+                            <option>San Salvador</option>
+                        </select>
+                        <select style="padding:8px 12px; border:2px solid var(--gray-200); border-radius:8px; background:white; font-size:0.875rem;">
+                            <option>Todos los estados</option>
+                            <option>Activo</option>
+                            <option>Inactivo</option>
+                            <option>VIP</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Documento</th>
+                                <th>Ciudad</th>
+                                <th>País</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-mono text-muted">#001</td>
+                                <td>
+                                    <strong>María López</strong><br>
+                                    <small class="text-muted">maria.lopez@email.com</small>
+                                </td>
+                                <td class="font-mono">+505 8888-1234</td>
+                                <td class="font-mono">001-280284-0001A</td>
+                                <td>Managua</td>
+                                <td>🇳🇮 Nicaragua</td>
+                                <td><span class="badge badge--success">✅ Activo</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editCliente('001')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#002</td>
+                                <td>
+                                    <strong>Juan Pérez</strong><br>
+                                    <small class="text-muted">juan.perez@email.com</small>
+                                </td>
+                                <td class="font-mono">+505 7777-5678</td>
+                                <td class="font-mono">002-150582-0002B</td>
+                                <td>León</td>
+                                <td>🇳🇮 Nicaragua</td>
+                                <td><span class="badge badge--success">✅ Activo</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editCliente('002')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#003</td>
+                                <td>
+                                    <strong>Karla Mendoza</strong><br>
+                                    <small class="text-muted">karla.m@email.com</small>
+                                </td>
+                                <td class="font-mono">+505 6666-9012</td>
+                                <td class="font-mono">003-201190-0003C</td>
+                                <td>Masaya</td>
+                                <td>🇳🇮 Nicaragua</td>
+                                <td><span class="badge badge--info">⭐ VIP</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editCliente('003')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#004</td>
+                                <td>
+                                    <strong>Roberto García</strong><br>
+                                    <small class="text-muted">roberto.g@email.com</small>
+                                </td>
+                                <td class="font-mono">+505 5555-3456</td>
+                                <td class="font-mono">004-050485-0004D</td>
+                                <td>Granada</td>
+                                <td>🇳🇮 Nicaragua</td>
+                                <td><span class="badge badge--success">✅ Activo</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editCliente('004')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#005</td>
+                                <td>
+                                    <strong>Sofía Castillo</strong><br>
+                                    <small class="text-muted">sofia.c@email.com</small>
+                                </td>
+                                <td class="font-mono">+505 4444-7890</td>
+                                <td class="font-mono">005-120687-0005E</td>
+                                <td>Chinandega</td>
+                                <td>🇳🇮 Nicaragua</td>
+                                <td><span class="badge badge--warning">⏸️ Inactivo</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editCliente('005')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#006</td>
+                                <td>
+                                    <strong>Luis Jiménez</strong><br>
+                                    <small class="text-muted">luis.j@email.com</small>
+                                </td>
+                                <td class="font-mono">+505 3333-1122</td>
+                                <td class="font-mono">006-220889-0006F</td>
+                                <td>Estelí</td>
+                                <td>🇳🇮 Nicaragua</td>
+                                <td><span class="badge badge--success">✅ Activo</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editCliente('006')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-mono text-muted">#007</td>
+                                <td>
+                                    <strong>Ana Ramírez</strong><br>
+                                    <small class="text-muted">ana.r@email.com</small>
+                                </td>
+                                <td class="font-mono">+503 2222-3344</td>
+                                <td class="font-mono">007-150793-0007G</td>
+                                <td>San Salvador</td>
+                                <td>🇸🇻 El Salvador</td>
+                                <td><span class="badge badge--info">⭐ VIP</span></td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editCliente('007')">✏️</button>
+                                    <button class="btn btn-ghost btn-sm">👁️</button>
+                                    <button class="btn btn-ghost btn-sm text-danger">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span>Mostrando 7 de 156 clientes</span>
+                    <div style="display: flex; gap: 4px;">
+                        <button class="btn btn-ghost btn-sm" disabled>← Anterior</button>
+                        <button class="btn btn-primary btn-sm">1</button>
+                        <button class="btn btn-ghost btn-sm">2</button>
+                        <button class="btn btn-ghost btn-sm">3</button>
+                        <button class="btn btn-ghost btn-sm">…</button>
+                        <button class="btn btn-ghost btn-sm">23</button>
+                        <button class="btn btn-ghost btn-sm">Siguiente →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== MODAL: NUEVO / EDITAR CLIENTE ========== -->
+    <div class="modal-overlay" id="clienteModal" style="display: none;">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 id="modalClienteTitle">Nuevo Cliente</h3>
+                <button class="modal-close" onclick="closeClienteModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="clienteId">
+                <div class="form-row form-row--2">
+                    <div class="form-group">
+                        <label>Nombres *</label>
+                        <input type="text" id="nombresCliente" placeholder="Ej: María José">
+                    </div>
+                    <div class="form-group">
+                        <label>Apellidos *</label>
+                        <input type="text" id="apellidosCliente" placeholder="Ej: López García">
+                    </div>
+                </div>
+                <div class="form-row form-row--2">
+                    <div class="form-group">
+                        <label>Teléfono *</label>
+                        <input type="text" id="telefonoCliente" placeholder="+505 8888-1234">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="emailCliente" placeholder="cliente@email.com">
+                    </div>
+                </div>
+                <div class="form-row form-row--2">
+                    <div class="form-group">
+                        <label>Documento *</label>
+                        <input type="text" id="documentoCliente" placeholder="001-280284-0001A">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de nacimiento</label>
+                        <input type="date" id="fechaNacCliente">
+                    </div>
+                </div>
+                <div class="form-row form-row--3">
+                    <div class="form-group">
+                        <label>Ciudad *</label>
+                        <select id="ciudadCliente">
+                            <option value="">Seleccione...</option>
+                            <option value="Managua">Managua</option>
+                            <option value="León">León</option>
+                            <option value="Masaya">Masaya</option>
+                            <option value="Granada">Granada</option>
+                            <option value="Chinandega">Chinandega</option>
+                            <option value="Estelí">Estelí</option>
+                            <option value="San Salvador">San Salvador</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>País</label>
+                        <select id="paisCliente">
+                            <option value="NI">🇳🇮 Nicaragua</option>
+                            <option value="SV">🇸🇻 El Salvador</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="estadoCliente">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                            <option value="vip">VIP</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <textarea id="direccionCliente" rows="2" style="width:100%; padding:12px; border:2px solid var(--gray-200); border-radius:8px;" placeholder="Dirección completa..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Notas</label>
+                    <textarea id="notasCliente" rows="2" style="width:100%; padding:12px; border:2px solid var(--gray-200); border-radius:8px;" placeholder="Notas internas (opcional)..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeClienteModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveCliente()">💾 Guardar cliente</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+
+        // Modal Cliente
+        function openClienteModal() {
+            document.getElementById('modalClienteTitle').textContent = 'Nuevo Cliente';
+            document.getElementById('clienteId').value = '';
+            document.getElementById('nombresCliente').value = '';
+            document.getElementById('apellidosCliente').value = '';
+            document.getElementById('telefonoCliente').value = '';
+            document.getElementById('emailCliente').value = '';
+            document.getElementById('documentoCliente').value = '';
+            document.getElementById('fechaNacCliente').value = '';
+            document.getElementById('ciudadCliente').value = '';
+            document.getElementById('paisCliente').value = 'NI';
+            document.getElementById('estadoCliente').value = 'activo';
+            document.getElementById('direccionCliente').value = '';
+            document.getElementById('notasCliente').value = '';
+            document.getElementById('clienteModal').style.display = 'flex';
+        }
+
+        function editCliente(id) {
+            document.getElementById('modalClienteTitle').textContent = 'Editar Cliente #' + id;
+            document.getElementById('clienteId').value = id;
+            // Simular carga de datos
+            const datos = {
+                '001': { nombres: 'María', apellidos: 'López', tel: '+505 8888-1234', email: 'maria.lopez@email.com', doc: '001-280284-0001A', fecha: '1984-02-28', ciudad: 'Managua', pais: 'NI', estado: 'activo', dir: 'Colonia Centroamérica, Managua', notas: 'Cliente frecuente' },
+                '002': { nombres: 'Juan', apellidos: 'Pérez', tel: '+505 7777-5678', email: 'juan.perez@email.com', doc: '002-150582-0002B', fecha: '1982-05-15', ciudad: 'León', pais: 'NI', estado: 'activo', dir: 'Barrio El Sagrario, León', notas: '' },
+                '003': { nombres: 'Karla', apellidos: 'Mendoza', tel: '+505 6666-9012', email: 'karla.m@email.com', doc: '003-201190-0003C', fecha: '1990-11-20', ciudad: 'Masaya', pais: 'NI', estado: 'vip', dir: 'Monimbó, Masaya', notas: 'Cliente VIP - 10% descuento' },
+                '004': { nombres: 'Roberto', apellidos: 'García', tel: '+505 5555-3456', email: 'roberto.g@email.com', doc: '004-050485-0004D', fecha: '1985-04-05', ciudad: 'Granada', pais: 'NI', estado: 'activo', dir: 'Calle La Calzada, Granada', notas: '' },
+                '005': { nombres: 'Sofía', apellidos: 'Castillo', tel: '+505 4444-7890', email: 'sofia.c@email.com', doc: '005-120687-0005E', fecha: '1987-06-12', ciudad: 'Chinandega', pais: 'NI', estado: 'inactivo', dir: 'Barrio El Rosario, Chinandega', notas: 'Inactivo desde enero 2026' },
+                '006': { nombres: 'Luis', apellidos: 'Jiménez', tel: '+505 3333-1122', email: 'luis.j@email.com', doc: '006-220889-0006F', fecha: '1989-08-22', ciudad: 'Estelí', pais: 'NI', estado: 'activo', dir: 'Barrio 14 de Abril, Estelí', notas: '' },
+                '007': { nombres: 'Ana', apellidos: 'Ramírez', tel: '+503 2222-3344', email: 'ana.r@email.com', doc: '007-150793-0007G', fecha: '1993-07-15', ciudad: 'San Salvador', pais: 'SV', estado: 'vip', dir: 'Colonia Escalón, San Salvador', notas: 'Cliente internacional VIP' }
+            };
+            const d = datos[id];
+            if (d) {
+                document.getElementById('nombresCliente').value = d.nombres;
+                document.getElementById('apellidosCliente').value = d.apellidos;
+                document.getElementById('telefonoCliente').value = d.tel;
+                document.getElementById('emailCliente').value = d.email;
+                document.getElementById('documentoCliente').value = d.doc;
+                document.getElementById('fechaNacCliente').value = d.fecha;
+                document.getElementById('ciudadCliente').value = d.ciudad;
+                document.getElementById('paisCliente').value = d.pais;
+                document.getElementById('estadoCliente').value = d.estado;
+                document.getElementById('direccionCliente').value = d.dir;
+                document.getElementById('notasCliente').value = d.notas;
+            }
+            document.getElementById('clienteModal').style.display = 'flex';
+        }
+
+        function closeClienteModal() {
+            document.getElementById('clienteModal').style.display = 'none';
+        }
+
+        function saveCliente() {
+            const nombres = document.getElementById('nombresCliente').value;
+            const apellidos = document.getElementById('apellidosCliente').value;
+            const telefono = document.getElementById('telefonoCliente').value;
+            const documento = document.getElementById('documentoCliente').value;
+            const ciudad = document.getElementById('ciudadCliente').value;
+
+            if (!nombres || !apellidos || !telefono || !documento || !ciudad) {
+                alert('⚠️ Complete los campos obligatorios (Nombres, Apellidos, Teléfono, Documento, Ciudad)');
+                return;
+            }
+            alert('✅ Cliente guardado correctamente (demo)');
+            closeClienteModal();
+        }
+
+        console.log('👥 Módulo de Clientes LotoTech cargado');
+    </script>
+</body>
+</html>
