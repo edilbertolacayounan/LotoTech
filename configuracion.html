@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración | LotoTech - Sistema de Loterías</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🎲</div>
+            <div class="sidebar-brand">
+                <h2>LotoTech</h2>
+                <span>Sistema de Loterías</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">Principal</div>
+            <a href="dashboard.html" class="sidebar-link"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="sorteos.html" class="sidebar-link"><span class="nav-icon">🎯</span> Sorteos <span class="nav-badge">5</span></a>
+            <a href="ventas.html" class="sidebar-link"><span class="nav-icon">💰</span> Ventas</a>
+            <a href="clientes.html" class="sidebar-link"><span class="nav-icon">👥</span> Clientes</a>
+            <a href="premios.html" class="sidebar-link"><span class="nav-icon">🏆</span> Premios <span class="nav-badge nav-badge--warning">3</span></a>
+            <div class="sidebar-section">Gestión</div>
+            <a href="vendedores.html" class="sidebar-link"><span class="nav-icon">💼</span> Vendedores</a>
+            <a href="reportes.html" class="sidebar-link"><span class="nav-icon">📈</span> Reportes</a>
+            <a href="configuracion.html" class="sidebar-link active"><span class="nav-icon">⚙️</span> Configuración</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="login.html" class="sidebar-link"><span class="nav-icon">🚪</span> Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="top-header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <nav class="breadcrumb">
+                    <span>Inicio</span> <span>/</span> <span class="current">Configuración</span>
+                </nav>
+            </div>
+            <div class="top-header-right">
+                <div class="header-search">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Buscar configuración...">
+                </div>
+                <div class="header-avatar" data-tooltip="Admin Principal">AP</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <div class="page-header">
+                <h1>Configuración del Sistema</h1>
+                <p>Personalice los parámetros generales de la plataforma</p>
+            </div>
+
+            <!-- ========== SECCIÓN: EMPRESA ========== -->
+            <div class="config-section">
+                <div class="config-section-header">
+                    <div class="config-section-icon">🏢</div>
+                    <div>
+                        <h3>Información de la Empresa</h3>
+                        <p>Datos generales de la organización</p>
+                    </div>
+                </div>
+                <div class="config-section-body">
+                    <div class="form-row form-row--2">
+                        <div class="form-group">
+                            <label>Nombre de la empresa</label>
+                            <input type="text" value="LotoTech S.A.">
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre comercial</label>
+                            <input type="text" value="LotoTech">
+                        </div>
+                    </div>
+                    <div class="form-row form-row--2">
+                        <div class="form-group">
+                            <label>RUC</label>
+                            <input type="text" value="J0310000001234">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="text" value="+505 2222-0000">
+                        </div>
+                    </div>
+                    <div class="form-row form-row--2">
+                        <div class="form-group">
+                            <label>Email corporativo</label>
+                            <input type="email" value="info@lototech.com.ni">
+                        </div>
+                        <div class="form-group">
+                            <label>Sitio web</label>
+                            <input type="text" value="www.lototech.com.ni">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección</label>
+                        <input type="text" value="Km 4.5 Carretera a Masaya, Managua, Nicaragua">
+                    </div>
+                    <div style="text-align: right; margin-top: 16px;">
+                        <button class="btn btn-primary" onclick="guardarConfig('empresa')">💾 Guardar cambios</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SECCIÓN: SORTEOS ========== -->
+            <div class="config-section">
+                <div class="config-section-header">
+                    <div class="config-section-icon">🎯</div>
+                    <div>
+                        <h3>Configuración de Sorteos</h3>
+                        <p>Parámetros generales para la gestión de sorteos</p>
+                    </div>
+                </div>
+                <div class="config-section-body">
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Habilitar nuevos sorteos automáticamente</div>
+                            <div class="config-row-desc">Los sorteos creados estarán activos por defecto</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Número máximo de sorteos activos</div>
+                            <div class="config-row-desc">Límite simultáneo de sorteos en curso</div>
+                        </div>
+                        <input type="number" value="10" style="width:80px; padding:8px; border:2px solid var(--gray-200); border-radius:8px; text-align:center;">
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Días de anticipación para crear sorteo</div>
+                            <div class="config-row-desc">Mínimo de días antes de la fecha del sorteo</div>
+                        </div>
+                        <input type="number" value="3" style="width:80px; padding:8px; border:2px solid var(--gray-200); border-radius:8px; text-align:center;">
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Notificar ganadores automáticamente</div>
+                            <div class="config-row-desc">Enviar notificación cuando se registre un premio</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div style="text-align: right; margin-top: 16px;">
+                        <button class="btn btn-primary" onclick="guardarConfig('sorteos')">💾 Guardar cambios</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SECCIÓN: RESTRICCIONES ========== -->
+            <div class="config-section">
+                <div class="config-section-header">
+                    <div class="config-section-icon">🚫</div>
+                    <div>
+                        <h3>Restricciones y Límites</h3>
+                        <p>Control de ventas y operaciones</p>
+                    </div>
+                </div>
+                <div class="config-section-body">
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Monto máximo por venta</div>
+                            <div class="config-row-desc">Límite en córdobas por transacción</div>
+                        </div>
+                        <input type="number" value="50000" style="width:100px; padding:8px; border:2px solid var(--gray-200); border-radius:8px; text-align:center;">
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Cantidad máxima de números por cliente</div>
+                            <div class="config-row-desc">Por sorteo activo</div>
+                        </div>
+                        <input type="number" value="20" style="width:80px; padding:8px; border:2px solid var(--gray-200); border-radius:8px; text-align:center;">
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Permitir ventas a crédito</div>
+                            <div class="config-row-desc">Habilita la opción de pago pendiente</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Monto máximo de crédito por cliente</div>
+                            <div class="config-row-desc">Solo si ventas a crédito están habilitadas</div>
+                        </div>
+                        <input type="number" value="10000" style="width:100px; padding:8px; border:2px solid var(--gray-200); border-radius:8px; text-align:center;">
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Validar documento de identidad</div>
+                            <div class="config-row-desc">Requerir cédula para registrar venta</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div style="text-align: right; margin-top: 16px;">
+                        <button class="btn btn-primary" onclick="guardarConfig('restricciones')">💾 Guardar cambios</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== SECCIÓN: SEGURIDAD ========== -->
+            <div class="config-section">
+                <div class="config-section-header">
+                    <div class="config-section-icon">🔒</div>
+                    <div>
+                        <h3>Seguridad y Acceso</h3>
+                        <p>Configuración de cuentas y sesiones</p>
+                    </div>
+                </div>
+                <div class="config-section-body">
+                    <div class="form-row form-row--2">
+                        <div class="form-group">
+                            <label>Contraseña actual</label>
+                            <input type="password" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label>Nueva contraseña</label>
+                            <input type="password" placeholder="Mínimo 8 caracteres">
+                        </div>
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Autenticación en dos pasos (2FA)</div>
+                            <div class="config-row-desc">Mayor seguridad para el inicio de sesión</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Cierre de sesión automático</div>
+                            <div class="config-row-desc">Por inactividad después de 30 minutos</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="config-row">
+                        <div>
+                            <div class="config-row-label">Registro de auditoría</div>
+                            <div class="config-row-desc">Guardar historial de todas las acciones</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div style="text-align: right; margin-top: 16px;">
+                        <button class="btn btn-primary" onclick="guardarConfig('seguridad')">💾 Guardar cambios</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Sidebar toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+
+        // Simular guardado de configuración
+        function guardarConfig(seccion) {
+            const mensajes = {
+                'empresa': 'Información de la empresa actualizada correctamente.',
+                'sorteos': 'Configuración de sorteos guardada exitosamente.',
+                'restricciones': 'Restricciones y límites actualizados.',
+                'seguridad': 'Parámetros de seguridad guardados.'
+            };
+            alert('✅ ' + (mensajes[seccion] || 'Configuración guardada correctamente.') + '\n\n(Simulación - Datos no persistentes)');
+        }
+
+        console.log('⚙️ Módulo de Configuración LotoTech cargado');
+    </script>
+</body>
+</html>
