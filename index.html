@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LotoTech - Sistema de Loterías</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Splash screen específico */
+        .splash-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg, var(--blue-darkest) 0%, #1a2744 40%, #1e3a5f 70%, #1a2744 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .splash-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .splash-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: splashPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes splashPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+        }
+
+        .splash-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-bright));
+            border-radius: var(--radius-2xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            box-shadow: 0 16px 40px rgba(37, 99, 235, 0.4);
+            font-size: 3rem;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .splash-content h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.03em;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .splash-content p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .splash-loader {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .splash-loader-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue-bright), #93c5fd);
+            border-radius: 2px;
+            animation: loaderProgress 2.5s ease-in-out forwards;
+            width: 0%;
+        }
+
+        @keyframes loaderProgress {
+            0% { width: 0%; }
+            50% { width: 60%; }
+            100% { width: 100%; }
+        }
+
+        .splash-footer {
+            position: absolute;
+            bottom: 32px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-wrapper">
+        <div class="splash-content">
+            <div class="splash-logo">🎲</div>
+            <h1>LotoTech</h1>
+            <p>Sistema de Gestión de Loterías</p>
+            <div class="splash-loader">
+                <div class="splash-loader-bar"></div>
+            </div>
+        </div>
+        <div class="splash-footer">
+            &copy; 2026 LotoTech | Edilberto Lacayo · Managua, Nicaragua
+        </div>
+    </div>
+
+    <script>
+        // Redirigir al login después de la animación de carga
+        setTimeout(function() {
+            window.location.href = 'login.html';
+        }, 2800);
+    </script>
+</body>
+</html>
